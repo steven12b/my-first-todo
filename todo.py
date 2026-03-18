@@ -2,20 +2,18 @@
 # This program shows you a list of things to do.
 
 todos = [
-    "Buy groceries",
-    "Walk the dog",
-    "Read a book",
+    {"task": "Buy groceries", "done": False},
+    {"task": "Walk the dog", "done": False},
+    {"task": "Read a book", "done": False},
 ]
-
-done = []
 
 def print_todos(todos):
     if not todos:
         print("No todos.")
         return
     for i, item in enumerate(todos, 1):
-        status = "x" if item in done else " "
-        print(f"{i} - [{status}] {item}")
+        status = "x" if item["done"] else " "
+        print(f"{i} - [{status}] {item['task']}")
 
 def mark_done(todos):
     choice = input("Enter number to mark as done: ")
@@ -24,8 +22,8 @@ def mark_done(todos):
         return
     num = int(choice)
     if 1 <= num <= len(todos):
-        done.append(todos[num - 1])
-        print(f"Marked '{todos[num - 1]}' as done!")
+        todos[num - 1]["done"] = True
+        print(f"Marked '{todos[num - 1]['task']}' as done!")
     else:
         print("Invalid number.")
 
